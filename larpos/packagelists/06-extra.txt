@@ -1,0 +1,40 @@
+# Larpos - Extra Tools & Utilities
+# File management
+unzip
+unrar
+p7zip
+zip
+gzip
+brotli
+rsync
+samba
+sshfs
+
+# System monitoring
+iotop
+iftop
+nethogs
+lsof
+strace
+ltrace
+sysstat
+
+# Media
+ffmpeg
+imagemagick
+mpv
+yt-dlp
+
+# Browsers
+firefox
+chromium
+
+# Misc
+curl
+wget
+openssh
+speedtest-cli
+neofetch
+cowsay
+fortune-mod
+lolcat

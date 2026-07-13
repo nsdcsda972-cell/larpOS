@@ -1,0 +1,21 @@
+# Larpos - Terminal & Editors
+# Terminal
+ghostty
+
+# Code editor
+zed-editor
+
+# Terminal utilities
+tmux
+ranger
+htop
+btop
+fastfetch
+ripgrep
+fd
+fzf
+bat
+eza
+jq
+yq
+tree

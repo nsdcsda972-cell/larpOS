@@ -1,0 +1,52 @@
+# Larpos - Programming Languages & Tools
+git
+git-lfs
+github-cli
+
+# Python
+python
+python-pip
+python-setuptools
+python-virtualenv
+python-pylint
+python-black
+
+# C/C++
+gcc
+clang
+lldb
+make
+cmake
+gdb
+valgrind
+
+# Rust
+rustup
+cargo
+
+# Go
+go
+
+# Node.js
+nodejs
+npm
+yarn
+
+# Lua
+lua
+luajit
+luarocks
+
+# Shell scripting
+shellcheck
+shfmt
+bash-completion
+
+# Database
+sqlite
+postgresql
+redis
+
+# Containers
+docker
+docker-compose

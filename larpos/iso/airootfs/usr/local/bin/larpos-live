@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Launch Larpos live desktop (i3)
+if ! command -v Xorg &>/dev/null; then
+    echo "Xorg not installed. Run: sudo pacman -S xorg-server xorg-xinit i3-wm"
+    exit 1
+fi
+
+cp /etc/skel/.xinitrc ~/.xinitrc 2>/dev/null || true
+cp /etc/skel/.config/i3/config ~/.config/i3/config 2>/dev/null || true
+
+# Copy logo
+mkdir -p ~/Pictures
+if [[ -f /root/larpos/branding/larpos_logo.png ]]; then
+    cp /root/larpos/branding/larpos_logo.png ~/Pictures/larpos_logo.png
+fi
+
+startx

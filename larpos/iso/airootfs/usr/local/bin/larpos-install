@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+log()  { echo -e "${GREEN}[+]${NC} $1"; }
+err()  { echo -e "${RED}[x]${NC} $1"; }
+info() { echo -e "${CYAN}[*]${NC} $1"; }
+
+# Root check
+if [[ $EUID -ne 0 ]]; then
+    err "Run this as root."
+    exit 1
+fi
+
+echo ""
+echo -e "${CYAN}  ___${NC}"
+echo -e "${CYAN} | _ | __ _ _ __ ___${NC}"
+echo -e "${CYAN} | _ | / _\` | '_/ __|${NC}"
+echo -e "${CYAN} |___| \__,_|_| \___|${NC}"
+echo -e "${CYAN}${NC}"
+echo "  Larpos 1.0 (Phantom) Installer"
+echo ""
+
+# Select disk
+lsblk -d -o NAME,SIZE,MODEL | grep -v loop
+echo ""
+read -rp "Install to which disk? (e.g., sda, nvme0n1): " DISK
+DISK="/dev/$DISK"
+if [[ ! -b "$DISK" ]]; then
+    err "Disk $DISK not found."
+    exit 1
+fi
+
+info "WARNING: This will erase all data on $DISK"
+read -rp "Type YES to continue: " CONFIRM
+if [[ "$CONFIRM" != "YES" ]]; then
+    err "Aborted."
+    exit 1
+fi
+
+info "Partitioning $DISK..."
+parted -s "$DISK" mklabel gpt
+parted -s "$DISK" mkpart primary fat32 1MiB 513MiB
+parted -s "$DISK" set 1 esp on
+parted -s "$DISK" mkpart primary btrfs 513MiB 100%
+
+EFI_PART="${DISK}1"
+ROOT_PART="${DISK}2"
+if [[ "$DISK" == /dev/nvme* ]]; then
+    EFI_PART="${DISK}p1"
+    ROOT_PART="${DISK}p2"
+fi
+
+info "Formatting..."
+mkfs.fat -F32 "$EFI_PART"
+mkfs.btrfs -f "$ROOT_PART"
+
+info "Mounting..."
+mount "$ROOT_PART" /mnt
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+btrfs subvolume create /mnt/@cache
+umount /mnt
+
+mount -o subvol=@ "$ROOT_PART" /mnt
+mkdir -p /mnt/{home,var/cache,boot}
+mount -o subvol=@home "$ROOT_PART" /mnt/home
+mount -o subvol=@cache "$ROOT_PART" /mnt/var/cache
+mount "$EFI_PART" /mnt/boot
+
+info "Installing base system..."
+pacstrap -K /mnt base base-devel linux-cachyos linux-cachyos-headers linux-firmware \
+    sudo vim nano git networkmanager iwd openssh reflector btrfs-progs
+
+genfstab -U /mnt >> /mnt/etc/fstab
+
+# Copy Larpos files
+info "Copying Larpos assets..."
+cp -r /root/larpos /mnt/root/larpos
+
+# Detect microcode
+UCODE=""
+if grep -q "GenuineIntel" /proc/cpuinfo; then
+    UCODE="intel-ucode"
+elif grep -q "AuthenticAMD" /proc/cpuinfo; then
+    UCODE="amd-ucode"
+fi
+
+# Chroot install
+arch-chroot /mnt /bin/bash <<EOF
+set -euo pipefail
+
+# Time
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+hwclock --systohc
+
+# Locale
+sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+echo "larpos" > /etc/hostname
+
+# Hosts
+cat > /etc/hosts <<HOSTS
+127.0.0.1   localhost
+::1         localhost
+127.0.1.1   larpos.localdomain larpos
+HOSTS
+
+# Initramfs
+sed -i 's/^HOOKS=.*/HOOKS=(base udev autodetect modconf block filesystems keyboard btrfs)/' /etc/mkinitcpio.conf
+mkinitcpio -P
+
+# Bootloader
+bootctl install
+cat > /boot/loader/loader.conf <<LOADER
+default larpos.conf
+timeout 3
+console-mode keep
+LOADER
+cat > /boot/loader/entries/larpos.conf <<ENTRY
+title   Larpos Linux
+linux   /vmlinuz-linux-cachyos
+initrd  /$UCODE.img
+initrd  /initramfs-linux-cachyos.img
+options root=UUID=$(blkid -s UUID -o value "$ROOT_PART") rw quiet
+ENTRY
+
+# Network
+systemctl enable NetworkManager
+
+# Root password
+echo "Set root password:"
+passwd
+
+# User
+read -rp "Create username: " USERNAME
+useradd -m -G wheel,docker "\$USERNAME"
+echo "Set password for \$USERNAME:"
+passwd "\$USERNAME"
+echo "%wheel ALL=(ALL:ALL) ALL" >> /etc/sudoers.d/wheel
+EOF
+
+info "Running Larpos install script..."
+arch-chroot /mnt /bin/bash /root/larpos/install.sh
+
+umount -R /mnt
+
+echo ""
+log "Larpos installed successfully!"
+log "Reboot into your new system."
+echo ""

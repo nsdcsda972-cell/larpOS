@@ -1,0 +1,6 @@
+theme = dark
+font-family = JetBrains Mono
+font-size = 11
+background-opacity = 1
+copy-on-select = true
+cursor-style = bar

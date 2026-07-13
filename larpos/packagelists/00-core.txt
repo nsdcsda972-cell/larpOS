@@ -1,0 +1,36 @@
+# Larpos - Core System Packages
+# Base system essentials
+base-devel
+linux-cachyos
+linux-cachyos-headers
+linux-firmware
+amd-ucode
+intel-ucode
+networkmanager
+iwd
+wireless_tools
+wpa_supplicant
+dialog
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+
+# Xorg
+xorg-server
+xorg-xinit
+xorg-xrandr
+xorg-xprop
+xorg-xdpyinfo
+xclip
+xsel
+
+# Fonts
+ttf-dejavu
+ttf-liberation
+ttf-jetbrains-mono
+ttf-nerd-fonts-symbols
+noto-fonts
+noto-fonts-emoji
