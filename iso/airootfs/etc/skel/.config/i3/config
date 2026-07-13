@@ -1,0 +1,57 @@
+set $mod Mod4
+font pango:JetBrains Mono 9
+
+bar {
+    status_command i3status
+    position top
+    font pango:JetBrains Mono 9
+    colors {
+        background #1e1e2e
+        statusline #cdd6f4
+    }
+}
+
+exec feh --bg-fill ~/Pictures/larpos_logo.png
+exec nm-applet
+bindsym $mod+Return exec ghostty
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+bindsym $mod+Shift+5 move container to workspace 5
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+x exec i3lock -c 1e1e2e
+bindsym $mod+Shift+e mode "exit"
+
+mode "exit" {
+    bindsym l exec i3-msg exit
+    bindsym s exec systemctl suspend
+    bindsym r exec systemctl reboot
+    bindsym p exec systemctl poweroff
+    bindsym Escape mode default
+    bindsym Return mode default
+}
+
+client.focused          #4a9eff #4a9eff #ffffff
+client.focused_inactive #313244 #313244 #cdd6f4
+client.unfocused        #1e1e2e #1e1e2e #585b70
+client.urgent           #f38ba8 #f38ba8 #ffffff

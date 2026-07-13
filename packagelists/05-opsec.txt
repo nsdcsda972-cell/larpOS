@@ -1,0 +1,48 @@
+# Larpos - Opsec & Privacy Tools
+# Anonymity
+tor
+torsocks
+nyx
+proxychains-ng
+obfs4
+snowflake
+
+# VPN
+wireguard-tools
+openvpn
+networkmanager-openvpn
+networkmanager-vpnc
+
+# Firewall
+ufw
+gufw
+nftables
+
+# Encryption
+gnupg
+pinentry
+pinentry-qt
+veracrypt
+cryptsetup
+ecryptfs-utils
+
+# Password management
+keepassxc
+
+# Privacy cleanup
+bleachbit
+
+# System hardening
+rkhunter
+chkrootkit
+lynis
+clamav
+apparmor
+audit
+
+# Secure communications
+signal-desktop
+element-desktop
+
+# Hardened kernel (optional)
+linux-hardened

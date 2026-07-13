@@ -1,0 +1,8 @@
+configuration {
+    modi: "drun,run";
+    show-icons: false;
+    font: "JetBrains Mono 10";
+    location: 0;
+    width: 40;
+    lines: 8;
+}

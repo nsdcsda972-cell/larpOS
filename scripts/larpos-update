@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Larpos system updater
+set -euo pipefail
+
+echo "[*] Larpos System Update"
+echo ""
+
+echo "[+] Updating official packages..."
+sudo pacman -Syu --noconfirm
+
+echo ""
+echo "[+] Updating AUR packages..."
+if command -v yay &>/dev/null; then
+    yay -Syu --noconfirm
+elif command -v paru &>/dev/null; then
+    paru -Syu --noconfirm
+fi
+
+echo ""
+echo "[+] Cleaning up..."
+sudo pacman -Rns "$(pacman -Qtdq 2>/dev/null)" 2>/dev/null || true
+sudo pacman -Sc --noconfirm 2>/dev/null || true
+
+echo ""
+echo "[✓] Larpos is up to date!"

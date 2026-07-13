@@ -1,0 +1,60 @@
+# Larpos - Security & Ethical Hacking Tools
+# Network scanning & analysis
+nmap
+nmap-scripts
+wireshark-qt
+tshark
+netcat
+socat
+tcpdump
+masscan
+
+# Wireless
+aircrack-ng
+reaver
+wifite
+
+# Password cracking
+hydra
+john
+hashcat
+hashcat-utils
+chntpw
+
+# Web app testing
+sqlmap
+gobuster
+ffuf
+dirb
+nikto
+whatweb
+wfuzz
+
+# Exploitation
+metasploit
+exploitdb
+searchsploit
+
+# Reverse engineering & forensics
+binwalk
+foremost
+steghide
+exiftool
+radare2
+rizin
+
+# Post-exploitation / C2
+crackmapexec
+impacket
+bloodhound
+
+# OSINT
+theharvester
+sherlock
+holehe
+
+# Utilities
+proxychains-ng
+tor
+torsocks
+nyx
